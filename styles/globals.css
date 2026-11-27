@@ -2539,3 +2539,40 @@ blockquote p {
   .monthly-deliverable-links ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .monthly-evidence { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
 }
+
+/* Industry navigation follows the existing Services dropdown design. */
+.nav-industries > button {
+  min-height: 44px; padding: 0; border: 0; background: transparent;
+  color: inherit; font: inherit; font-size: 0.78rem; font-weight: 850;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+}
+.nav-industries .nav-dropdown__menu[hidden] { display: none; }
+.nav-dropdown--open .nav-dropdown__menu { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.nav-industries button:focus-visible { outline: 2px solid var(--color-acid); outline-offset: 4px; }
+@media (min-width: 981px) and (max-width: 1250px) {
+  .nav-links { gap: 0.75rem; }
+  .nav-links a, .nav-industries > button { font-size: 0.68rem; letter-spacing: 0.03em; }
+}
+@media (max-width: 980px) {
+  .nav-links { overflow-y: auto; }
+  .nav-industries > button { width: 100%; min-height: 48px; padding: 0.85rem 0.4rem; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nav-dropdown:hover .nav-dropdown__menu,
+  .nav-dropdown:focus-within .nav-dropdown__menu,
+  .nav-dropdown--open .nav-dropdown__menu { transform: none; }
+}
+.cloud-kitchen-page .page-hero h1 { max-width: 17ch; font-size: clamp(3rem, 4.8vw, 4.7rem); overflow-wrap: normal; }
+.cloud-kitchen-page section[id], .cloud-kitchen-page article[id] { scroll-margin-top: 7rem; }
+.cloud-kitchen-page a:not(.btn) { text-decoration: underline; text-underline-offset: 0.2em; }
+.cloud-kitchen-contents { padding: 1rem 0; border-bottom: 1px solid var(--color-line); }
+.cloud-kitchen-contents ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; margin: 0; list-style: none; }
+.cloud-kitchen-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+.cloud-kitchen-deliverables { display: grid; grid-template-columns: minmax(0,1fr); gap: 3rem; }
+.cloud-kitchen-deliverables article { min-width: 0; padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+.cloud-kitchen-page .copy-stack p { max-width: 70ch; }
+.cloud-kitchen-page .home-services .copy-stack p { color: #444444; }
+.cloud-kitchen-page .home-services article { border-color: var(--color-line-dark); }
+.cloud-kitchen-page .faq-question h3 { margin: 0; font-size: 1.1rem; color: inherit; }
+.cloud-kitchen-faq-answer { padding: 0 1.2rem 1.2rem; }
+.cloud-kitchen-faq-answer p { color: #cccccc; }
+.cloud-kitchen-page a:focus-visible, .cloud-kitchen-page summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+@media (min-width: 800px) { .cloud-kitchen-deliverables { grid-template-columns: repeat(2,minmax(0,1fr)); } }

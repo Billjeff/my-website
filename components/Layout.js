@@ -71,7 +71,7 @@ function buildBreadcrumbs({ canonicalPath, serviceName, title }) {
   ];
 }
 
-function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished }) {
+function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, serviceType, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished, dateModified }) {
   const graph = [
     {
       '@type': ['Organization', 'LocalBusiness'],
@@ -114,6 +114,7 @@ function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, s
       description,
       isPartOf: { '@id': `${siteUrl}/#website` },
       ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
       ...(keywords.length ? { keywords: keywords.join(', ') } : {}),
       about: { '@id': `${siteUrl}/#organization` },
       inLanguage: 'en',
@@ -125,6 +126,7 @@ function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, s
       '@type': 'Service',
       '@id': `${canonicalUrl}#service`,
       name: serviceName,
+      ...(serviceType ? { serviceType } : {}),
       description,
       provider: { '@id': `${siteUrl}/#organization` },
       areaServed: [
@@ -225,18 +227,21 @@ export default function Layout({
   faqs = [],
   pageType = 'WebPage',
   serviceName = '',
+  serviceType = '',
   serviceCatalog = [],
   pageImage = null,
   keywords = [],
   robots = null,
   serviceContactPath = '',
   datePublished = null,
+  dateModified = null,
   title = 'Rapid Scope Marketing LLC | Dubai SEO Agency',
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [industriesOpen, setIndustriesOpen] = useState(false);
   const canonicalUrl = absoluteUrl(canonicalPath);
   const breadcrumbs = buildBreadcrumbs({ canonicalPath, serviceName, title });
-  const schema = buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished });
+  const schema = buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, serviceType, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished, dateModified });
   const socialImage = pageImage ? absoluteUrl(pageImage.src) : logoUrl;
 
   return (
@@ -284,12 +289,14 @@ export default function Layout({
             className={`hamburger ${menuOpen ? 'is-active' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
           >
             <span /><span /><span />
           </button>
 
           {/* Desktop nav links */}
-          <div className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
+          <div id="primary-navigation" className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
             <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
             <Link href="/about" onClick={() => setMenuOpen(false)}>About Us</Link>
             <div className="nav-dropdown">
@@ -308,6 +315,16 @@ export default function Layout({
                     {service.label}
                   </Link>
                 ))}
+              </div>
+            </div>
+            <div className={`nav-dropdown nav-industries ${industriesOpen ? 'nav-dropdown--open' : ''}`}>
+              <button type="button" className="nav-dropdown__trigger" aria-expanded={industriesOpen} aria-controls="industries-menu"
+                onClick={() => setIndustriesOpen(!industriesOpen)} onKeyDown={(event) => { if (event.key === 'Escape') setIndustriesOpen(false); }}>
+                Industries <span aria-hidden="true">{industriesOpen ? '−' : '+'}</span>
+              </button>
+              <div id="industries-menu" className="nav-dropdown__menu" aria-label="Industries menu" hidden={!industriesOpen}
+                onKeyDown={(event) => { if (event.key === 'Escape') { setIndustriesOpen(false); event.currentTarget.previousElementSibling.focus(); } }}>
+                <Link href="/seo-for-cloud-kitchens" onClick={() => { setMenuOpen(false); setIndustriesOpen(false); }}>SEO for Cloud Kitchen</Link>
               </div>
             </div>
             <Link href="/website-audit" onClick={() => setMenuOpen(false)}>Audit</Link>

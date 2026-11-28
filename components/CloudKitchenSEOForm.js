@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function CloudKitchenSEOForm() {
+export default function CloudKitchenSEOForm({ source = 'cloud-kitchen-seo-page' }) {
   const [status, setStatus] = useState('idle');
   async function submit(event) {
     event.preventDefault();
@@ -9,7 +9,7 @@ export default function CloudKitchenSEOForm() {
     try {
       const response = await fetch('/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, service: 'SEO for Cloud Kitchens', source: 'cloud-kitchen-seo-page' }),
+        body: JSON.stringify({ ...fields, service: 'SEO for Cloud Kitchens', source }),
       });
       if (!response.ok) throw new Error('Request failed');
       setStatus('success');

@@ -353,6 +353,7 @@ export default function Layout({
                   </Link>
                   <div className="nav-submenu__panel" aria-label="SEO for Cloud Kitchen city pages">
                     <Link href="/seo-for-cloud-kitchens/abu-dhabi" onClick={() => { setMenuOpen(false); setIndustriesOpen(false); }}>Abu Dhabi</Link>
+                  <Link href="/seo-for-cloud-kitchens/dubai" onClick={() => { setMenuOpen(false); setIndustriesOpen(false); }}>Dubai</Link>
                   </div>
                 </div>
               </div>

@@ -2608,3 +2608,5 @@ blockquote p {
 .ck-table caption { padding-bottom: 0.75rem; text-align: left; color: var(--color-muted); font-size: 0.9rem; }
 .ck-table th, .ck-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
 .ck-table thead th { color: var(--color-acid); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.cloud-kitchen-page .faq-question .ck-faq-q { margin: 0; font-size: 1.1rem; font-weight: 700; color: inherit; }

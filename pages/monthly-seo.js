@@ -161,7 +161,7 @@ export default function MonthlySEO() {
         </section>
         <section className="section" id="monthly-quote">
           <div className="container cta-split">
-            <div className="copy-stack"><p className="section-kicker">Your next step</p><h2>Request a monthly SEO plan with a clear scope.</h2><p>Tell us your website, priority services and business goals. We will review the starting point and recommend an appropriate campaign scope.</p><p>Prefer to speak directly? <a href="tel:+971566456855">Call +971 566456855</a> or <a href="mailto:bilal@rapidscopemarketing.com">email Rapid Scope</a>.</p><p>Rapid Scope Marketing LLC is based in Dubai Internet City, UAE. Your proposal will explain deliverables, pricing, responsibilities and any work outside the monthly SEO plan.</p></div>
+            <div className="copy-stack"><p className="section-kicker">Your next step</p><h2>Request a monthly SEO plan with a clear scope.</h2><p>Tell us your website, priority services and business goals. We will review the starting point and recommend an appropriate campaign scope.</p><p>Prefer to speak directly? <a href="tel:+971566456855">Call +971 566456855</a> or <a href="mailto:bilal@rapidscopemarketing.com">email Rapid Scope</a>.</p><p>Rapid Scope Marketing LLC is based at Montana Building, Zaa&apos;beel St - Al Karama, Dubai, UAE. Your proposal will explain deliverables, pricing, responsibilities and any work outside the monthly SEO plan.</p></div>
             <div className="audit-form-card"><MonthlySEOForm /></div>
           </div>
         </section>

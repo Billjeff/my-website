@@ -61,7 +61,7 @@ export default function Contact() {
             <p className="section-kicker">Dubai office</p>
             <h2>Rapid Scope Marketing LLC</h2>
             <div className="contact-list">
-              <p><strong>Office</strong><span>Building #8, Ground floor, DMC, Dubai Internet City, United Arab Emirates</span></p>
+              <p><strong>Office</strong><span>Montana Building, Zaa&apos;beel St - Al Karama, Dubai, UAE</span></p>
               <p><strong>Phone</strong><a href="tel:+971566456855">+971 566456855</a></p>
               <p><strong>Email</strong><a href="mailto:bilal@rapidscopemarketing.com">bilal@rapidscopemarketing.com</a></p>
             </div>

@@ -84,7 +84,7 @@ function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, s
       telephone: '+971566456855',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Building #8, Ground floor, DMC, Dubai Internet City',
+        streetAddress: "Montana Building, Zaa'beel St - Al Karama",
         addressLocality: 'Dubai',
         addressCountry: 'AE',
       },
@@ -359,7 +359,7 @@ export default function Layout({
             </div>
             <div>
               <h3>Contact</h3>
-              <p><strong>Office:</strong> Building #8, Ground floor, DMC<br />Dubai Internet City, UAE</p>
+              <p><strong>Office:</strong> Montana Building, Zaa&apos;beel St - Al Karama<br />Dubai, UAE</p>
               <p><strong>Phone:</strong> <a href="tel:+971566456855" style={{ color: 'inherit' }}>+971 566456855</a></p>
               <p><strong>Email:</strong> <a href="mailto:bilal@rapidscopemarketing.com" style={{ color: 'inherit' }}>bilal@rapidscopemarketing.com</a></p>
             </div>

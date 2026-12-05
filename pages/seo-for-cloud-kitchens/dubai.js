@@ -356,7 +356,7 @@ export default function CloudKitchenSEODubai() {
             <p>Kitchens operating across the emirates are welcome too. Customers in Abu Dhabi, Sharjah and Ajman search with different place names and competitors, so we plan coverage where you can genuinely deliver. For the capital, see our dedicated <Link href="/seo-for-cloud-kitchens/abu-dhabi">SEO for cloud kitchens in Abu Dhabi</Link> page.</p>
             <p><strong>Sources and further reading:</strong></p>
             <ul>{sources.map((x) => <li key={x.href}><a href={x.href} rel="noopener noreferrer">{x.t}</a></li>)}</ul>
-            <p>We are based in Dubai Internet City, so you work with a team that sees this market daily. <Link href="/about">Learn more about us</Link>.</p>
+            <p>Our office is at Montana Building, Zaa&apos;beel St - Al Karama, Dubai, UAE. <Link href="/about">Learn more about us</Link>.</p>
           </div>
         </div></section>
 

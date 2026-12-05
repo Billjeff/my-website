@@ -41,8 +41,12 @@ function cleanTitle(title) {
     .trim();
 }
 
-function buildBreadcrumbs({ canonicalPath, serviceName, title }) {
+function buildBreadcrumbs({ canonicalPath, serviceName, title, breadcrumbTrail }) {
   if (canonicalPath === '/') return [];
+
+  if (breadcrumbTrail && breadcrumbTrail.length > 1) {
+    return breadcrumbTrail.map((item) => ({ href: absoluteUrl(item.href), name: item.name }));
+  }
 
   const current = {
     href: absoluteUrl(canonicalPath),
@@ -71,7 +75,7 @@ function buildBreadcrumbs({ canonicalPath, serviceName, title }) {
   ];
 }
 
-function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished }) {
+function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, serviceType, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished, dateModified, areaServed, aboutEntities }) {
   const graph = [
     {
       '@type': ['Organization', 'LocalBusiness'],
@@ -114,23 +118,29 @@ function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, s
       description,
       isPartOf: { '@id': `${siteUrl}/#website` },
       ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
       ...(keywords.length ? { keywords: keywords.join(', ') } : {}),
       about: { '@id': `${siteUrl}/#organization` },
       inLanguage: 'en',
     },
   ];
 
+  const serviceAreas = areaServed && areaServed.length
+    ? areaServed.map((area) => ({ '@type': area.type || 'City', name: area.name, ...(area.sameAs ? { sameAs: area.sameAs } : {}) }))
+    : [
+        { '@type': 'City', name: 'Dubai' },
+        { '@type': 'Country', name: 'United Arab Emirates' },
+      ];
+
   if (serviceName) {
     graph.push({
       '@type': 'Service',
       '@id': `${canonicalUrl}#service`,
       name: serviceName,
+      ...(serviceType ? { serviceType } : {}),
       description,
       provider: { '@id': `${siteUrl}/#organization` },
-      areaServed: [
-        { '@type': 'City', name: 'Dubai' },
-        { '@type': 'Country', name: 'United Arab Emirates' },
-      ],
+      areaServed: serviceAreas,
       url: canonicalUrl,
       mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
       ...(serviceContactPath ? { potentialAction: {
@@ -154,6 +164,17 @@ function buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, s
         },
       } : {}),
     });
+  }
+
+  if (aboutEntities && aboutEntities.length) {
+    graph[2].about = [
+      { '@id': `${siteUrl}/#organization` },
+      ...aboutEntities.map((entity) => ({
+        '@type': entity.type || 'Thing',
+        name: entity.name,
+        sameAs: [entity.wikidata, entity.wikipedia].filter(Boolean),
+      })),
+    ];
   }
 
   if (pageImage) {
@@ -225,18 +246,24 @@ export default function Layout({
   faqs = [],
   pageType = 'WebPage',
   serviceName = '',
+  serviceType = '',
   serviceCatalog = [],
   pageImage = null,
   keywords = [],
   robots = null,
   serviceContactPath = '',
   datePublished = null,
+  dateModified = null,
+  areaServed = [],
+  aboutEntities = [],
+  breadcrumbTrail = null,
   title = 'Rapid Scope Marketing LLC | Dubai SEO Agency',
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [industriesOpen, setIndustriesOpen] = useState(false);
   const canonicalUrl = absoluteUrl(canonicalPath);
-  const breadcrumbs = buildBreadcrumbs({ canonicalPath, serviceName, title });
-  const schema = buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished });
+  const breadcrumbs = buildBreadcrumbs({ canonicalPath, serviceName, title, breadcrumbTrail });
+  const schema = buildSchema({ breadcrumbs, canonicalUrl, description, faqs, pageType, serviceName, serviceType, title, serviceCatalog, pageImage, keywords, serviceContactPath, datePublished, dateModified, areaServed, aboutEntities });
   const socialImage = pageImage ? absoluteUrl(pageImage.src) : logoUrl;
 
   return (
@@ -284,12 +311,14 @@ export default function Layout({
             className={`hamburger ${menuOpen ? 'is-active' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
           >
             <span /><span /><span />
           </button>
 
           {/* Desktop nav links */}
-          <div className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
+          <div id="primary-navigation" className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
             <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
             <Link href="/about" onClick={() => setMenuOpen(false)}>About Us</Link>
             <div className="nav-dropdown">
@@ -308,6 +337,25 @@ export default function Layout({
                     {service.label}
                   </Link>
                 ))}
+              </div>
+            </div>
+            <div className={`nav-dropdown nav-industries ${industriesOpen ? 'nav-dropdown--open' : ''}`}>
+              <button type="button" className="nav-dropdown__trigger" aria-expanded={industriesOpen} aria-controls="industries-menu"
+                onClick={() => setIndustriesOpen(!industriesOpen)} onKeyDown={(event) => { if (event.key === 'Escape') setIndustriesOpen(false); }}>
+                Industries <span aria-hidden="true">{industriesOpen ? '−' : '+'}</span>
+              </button>
+              <div id="industries-menu" className="nav-dropdown__menu" aria-label="Industries menu" hidden={!industriesOpen}
+                onKeyDown={(event) => { if (event.key === 'Escape') { setIndustriesOpen(false); event.currentTarget.previousElementSibling.focus(); } }}>
+                <div className="nav-submenu">
+                  <Link href="/seo-for-cloud-kitchens" className="nav-submenu__parent" onClick={() => { setMenuOpen(false); setIndustriesOpen(false); }}>
+                    SEO for Cloud Kitchen
+                    <span aria-hidden="true" className="nav-submenu__chevron">›</span>
+                  </Link>
+                  <div className="nav-submenu__panel" aria-label="SEO for Cloud Kitchen city pages">
+                    <Link href="/seo-for-cloud-kitchens/abu-dhabi" onClick={() => { setMenuOpen(false); setIndustriesOpen(false); }}>Abu Dhabi</Link>
+                  <Link href="/seo-for-cloud-kitchens/dubai" onClick={() => { setMenuOpen(false); setIndustriesOpen(false); }}>Dubai</Link>
+                  </div>
+                </div>
               </div>
             </div>
             <Link href="/website-audit" onClick={() => setMenuOpen(false)}>Audit</Link>
